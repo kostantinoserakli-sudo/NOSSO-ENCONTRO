@@ -13,19 +13,34 @@
       justify-content: center;
       align-items: center;
       font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, #0f172a, #1e3a8a, #9333ea);
       color: white;
       overflow: hidden;
+
+      /* FOTO DE FUNDO */
+      background: url("foto.jpg") no-repeat center center/cover;
+    }
+
+    /* camada escura por cima da imagem */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      top: 0;
+      left: 0;
     }
 
     .container {
+      position: relative;
       text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
       padding: 50px;
       border-radius: 20px;
-      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      box-shadow: 0 0 40px rgba(0,0,0,0.7);
       animation: fadeIn 2s ease;
+      z-index: 1;
     }
 
     h1 {
@@ -42,7 +57,7 @@
 
     .mensagem {
       font-size: 1.2em;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     @keyframes fadeIn {
@@ -50,10 +65,10 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Corações */
+    /* corações */
     .heart {
       position: absolute;
-      color: rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.4);
       animation: subir linear infinite;
     }
 
